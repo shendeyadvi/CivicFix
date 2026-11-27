@@ -20,7 +20,7 @@
 
 ---
 
-## 🛠️ CivicFix Technology Stack (PPT-Aligned)
+## 🛠️ CivicFix Technology Stack
 
 Exact technologies and versions powering the platform:
 
