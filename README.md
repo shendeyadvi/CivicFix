@@ -40,7 +40,7 @@ Exact technologies and versions powering the platform:
 - **Neon PostgreSQL**
 - **Prisma ORM 6**
 
-### 🧠 Artificial Intelligence
+### 🤖 Artificial Intelligence
 - **Google Gemini API**
 - **@google/genai**
 
