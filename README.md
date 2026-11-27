@@ -20,13 +20,50 @@
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ CivicFix Technology Stack (PPT-Aligned)
 
-- **Frontend Framework**: React 19 + TypeScript
-- **Build Tool**: Vite
-- **Styling**: Vanilla CSS & Utility Styling (Light & Dark Theme support)
-- **Icons**: Lucide React
-- **Data & Persistence**: Real-Time Local Storage Event Sync (`ReportsService`)
+Exact technologies and versions powering the platform:
+
+### 🌐 Frontend
+- **React 19**
+- **TypeScript**
+- **Vite 8**
+- **Tailwind CSS 3**
+
+### ⚙️ Backend
+- **Node.js**
+- **Express 5**
+- **REST API**
+- **Vercel Serverless Functions**
+
+### 🗄️ Database
+- **Neon PostgreSQL**
+- **Prisma ORM 6**
+
+### 🧠 Artificial Intelligence
+- **Google Gemini API**
+- **@google/genai**
+
+### 🔐 Authentication & Security
+- **Google Identity Services**
+- **JSON Web Tokens (JWT)**
+- **bcryptjs**
+- **Role-Based Access Control (RBAC)**
+
+### 🚀 Deployment
+- **Vercel**
+
+---
+
+## 🏗️ Architecture Overview
+
+CivicFix follows a layered full-stack architecture consisting of:
+
+- **Presentation Layer**: Responsive React-based citizen portal and authority dashboard.
+- **Application Layer**: Node.js and Express backend handling REST API requests, authentication, complaint management, and workflows.
+- **AI Integration Layer**: Google Gemini API for image analysis, irrelevant-image detection, and AI-assisted complaint categorisation.
+- **Data Layer**: Neon PostgreSQL with Prisma ORM for managing users, complaints, upvotes, and timeline events.
+- **Security Layer**: JWT authentication, bcryptjs password hashing, and role-based access control.
 
 ---
 
