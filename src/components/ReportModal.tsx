@@ -60,7 +60,7 @@ const SAMPLE_CIVIC_PHOTOS: SamplePhoto[] = [
     title: 'Non-functional Overhead Streetlight Pole',
     description: 'AI Vision Analysis: Malfunctioning luminaire fixture on pole #14. Zero night illumination creating dark zone and safety hazard for pedestrians.',
     priority: 'Medium',
-    imagePreview: 'https://images.unsplash.com/photo-1509114397022-ed747cca3f65?w=500&auto=format&fit=crop&q=60',
+    imagePreview: '/samples/streetlight.jpg',
   },
   {
     id: 'garbage',
@@ -70,7 +70,7 @@ const SAMPLE_CIVIC_PHOTOS: SamplePhoto[] = [
     title: 'Uncleared Solid Waste Container Overflow',
     description: 'AI Vision Analysis: Overloaded community waste bin spilling onto public sidewalk. Foul odor and health hazard requiring immediate garbage truck dispatch.',
     priority: 'High',
-    imagePreview: 'https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=500&auto=format&fit=crop&q=60',
+    imagePreview: '/samples/garbage.PNG',
   },
   {
     id: 'water',
@@ -80,7 +80,7 @@ const SAMPLE_CIVIC_PHOTOS: SamplePhoto[] = [
     title: 'High-Pressure Main Water Pipeline Leakage',
     description: 'AI Vision Analysis: Continuous potable water leakage bursting from underground supply line onto road surface causing water loss and road erosion.',
     priority: 'Critical',
-    imagePreview: 'https://images.unsplash.com/photo-1584467735871-8e85353a8413?w=500&auto=format&fit=crop&q=60',
+    imagePreview: '/samples/waterleak.jpg',
   }
 ];
 
@@ -151,7 +151,19 @@ export const ReportModal: React.FC<ReportModalProps> = ({
       let aiResult;
       if (samplePhoto) {
         try {
-          aiResult = await ReportsService.analyzeImage({ imageUrl: samplePhoto.imagePreview });
+          // If local static asset, convert to base64 so Gemini receives the actual image buffer directly
+          if (samplePhoto.imagePreview.startsWith('/') || samplePhoto.imagePreview.startsWith('data:')) {
+            const resp = await fetch(samplePhoto.imagePreview);
+            const blob = await resp.blob();
+            const base64 = await new Promise<string>((resolve) => {
+              const reader = new FileReader();
+              reader.onloadend = () => resolve(reader.result as string);
+              reader.readAsDataURL(blob);
+            });
+            aiResult = await ReportsService.analyzeImage({ base64 });
+          } else {
+            aiResult = await ReportsService.analyzeImage({ imageUrl: samplePhoto.imagePreview });
+          }
         } catch (apiErr) {
           console.warn('Backend image analysis unavailable, using verified sample preset:', apiErr);
           // Seamless fallback using the sample photo's verified diagnostic data
